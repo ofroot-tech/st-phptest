@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Question 3: Cart System - Customer Class
  * 

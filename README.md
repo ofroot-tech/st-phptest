@@ -1,83 +1,30 @@
-# PHP Coding Test Solutions
+# st-phptest
 
-Production-quality PHP solutions for three coding challenges.
+Small PHP workspace with solutions for three coding questions.
 
-## 📁 Project Structure
+## Quick start
 
-```
-php-test/
-├── README.md              # This file
-├── run-all.php           # Run all solutions at once
-│
-├── question1.php         # Question 1: Nested array printing
-├── question2.php         # Question 2: Sort by nested keys
-│
-└── Question 3 Files:
-    ├── Address.php       # Address model
-    ├── Customer.php      # Customer model
-    ├── Item.php          # Cart item model
-    ├── Cart.php          # Shopping cart with calculations
-    ├── ShippingAPI.php   # Mock shipping rate API
-    └── question3-demo.php # Complete demonstration
-```
-
-## 🚀 Quick Start
-
-### Run All Solutions
+Run everything:
 
 ```bash
-cd php-test
 php run-all.php
 ```
 
-### Run Individual Questions
+Run individually:
 
 ```bash
-# Question 1: Print nested arrays
 php question1.php
-
-# Question 2: Sort by nested keys
 php question2.php
-
-# Question 3: Cart system demo
 php question3-demo.php
 ```
 
-## 📝 Solutions Overview
+## Files
 
-### ✅ Question 1: Print Nested Arrays
-
-**File:** `question1.php`
-
-**Challenge:** Print all nested key–value pairs at any depth with proper indentation.
-
-**Approach:**
-- Recursive traversal
-- Depth tracking for indentation
-- Handles unlimited nesting levels
-
-**Features:**
-- Clean, readable output
-- Works with any array structure
-- Type-safe display with `var_export`
-
----
-
-### ✅ Question 2: Sort by Nested Keys
-
-**File:** `question2.php`
-
-**Challenge:** Sort arrays by multiple keys at any depth (e.g., `last_name` then `account_id`).
-
-**Approach:**
-- Recursive key finder
-- Composite sort using `usort`
-- Multi-level sorting support
-
-**Features:**
-- Sort by unlimited number of keys
-- Works at any nesting depth
-- Stable sort for equal values
+- `question1.php` - print nested arrays (recursive)
+- `question2.php` - sort arrays by nested keys
+- `Address.php`, `Customer.php`, `Item.php`, `Cart.php`, `ShippingAPI.php` - cart domain model
+- `question3-demo.php` - cart demo
+- `run-all.php` - runs all demos
 
 **Functions:**
 - `findValueByKey()` - Recursively locate values
@@ -178,34 +125,6 @@ php run-all.php
 - PHP 8.0 or higher (uses constructor property promotion)
 - No external dependencies
 
-## 🔧 Future Enhancements
+## Notes
 
-Possible extensions:
-
-### Question 1
-- JSON/XML output formats
-- Max depth limiting
-- Custom formatters
-
-### Question 2
-- Descending sort support
-- Custom comparators
-- Type-aware sorting
-
-### Question 3
-- Database persistence (PDO)
-- Payment processing
-- Discount system
-- Multiple currencies
-- Email receipts
-- Unit tests (PHPUnit)
-
-## 📄 License
-
-This code is provided as a test solution and can be used/modified as needed.
-
-## 👤 Author
-
-Created for coding assessment - February 2026
-# st-phptest
-# st-phptest
+- Requires PHP 8+ (constructor property promotion, `mixed`, strict types).

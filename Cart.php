@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Question 3: Cart System - Cart Class
  * 
@@ -46,7 +48,11 @@ class Cart
 
     public function getSubtotal(): float
     {
-        return array_reduce($this->items, fn($sum, $item) => $sum + $item->getTotal(), 0);
+        return array_reduce(
+            $this->items,
+            static fn (float $sum, Item $item): float => $sum + $item->getTotal(),
+            0.0
+        );
     }
 
     public function getTax(): float
@@ -71,14 +77,14 @@ class Cart
 
     public function printSummary(): void
     {
-        echo "═══════════════════════════════════════\n";
-        echo "  CART SUMMARY\n";
-        echo "═══════════════════════════════════════\n\n";
+        echo "=======================================\n";
+        echo "CART SUMMARY\n";
+        echo "=======================================\n\n";
         
         echo "Customer: {$this->customer->getFullName()}\n\n";
         
         echo "Items:\n";
-        echo "───────────────────────────────────────\n";
+        echo "---------------------------------------\n";
         foreach ($this->items as $item) {
             $itemTotal = number_format($item->getTotal(), 2);
             $itemPrice = number_format($item->price, 2);
@@ -88,7 +94,7 @@ class Cart
         
         if ($this->shipTo) {
             echo "\nShipping Address:\n";
-            echo "───────────────────────────────────────\n";
+            echo "---------------------------------------\n";
             $addressLines = explode("\n", $this->shipTo->getFullAddress());
             foreach ($addressLines as $line) {
                 echo "  {$line}\n";
@@ -96,12 +102,12 @@ class Cart
         }
         
         echo "\nTotals:\n";
-        echo "───────────────────────────────────────\n";
+        echo "---------------------------------------\n";
         echo "  Subtotal:    $" . number_format($this->getSubtotal(), 2) . "\n";
         echo "  Tax (7%):    $" . number_format($this->getTax(), 2) . "\n";
         echo "  Shipping:    $" . number_format($this->getShippingCost(), 2) . "\n";
-        echo "───────────────────────────────────────\n";
+        echo "---------------------------------------\n";
         echo "  TOTAL:       $" . number_format($this->getTotal(), 2) . "\n";
-        echo "═══════════════════════════════════════\n";
+        echo "=======================================\n";
     }
 }
