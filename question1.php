@@ -46,7 +46,10 @@ function demoQuestion1(): void
         ],
     ];
 
-    echo "=== Question 1: Print Nested Arrays ===\n\n";
+    echo "=== Question 1: Print Nested Arrays ===\n";
+    echo "Goal: Print all nested key/value pairs (any depth).\n\n";
+    echo "Output:\n";
+    echo "---------------------------------------\n";
     printNested($guests);
     echo "\n";
 }

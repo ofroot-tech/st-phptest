@@ -14,7 +14,8 @@ require_once __DIR__ . '/Address.php';
 
 function demoQuestion3(): void
 {
-    echo "=== Question 3: Cart System Demo ===\n\n";
+    echo "=== Question 3: Cart System Demo ===\n";
+    echo "Goal: Calculate subtotal, tax, shipping, and total.\n\n";
 
     $customer = new Customer('John', 'Doe');
 
@@ -48,7 +49,7 @@ function demoQuestion3(): void
     $cart->printSummary();
 
     echo "\nDetailed Breakdown\n";
-    echo "------------------\n";
+    echo "---------------------------------------\n";
     echo "Subtotal: $" . number_format($cart->getSubtotal(), 2) . "\n";
     echo "Tax (7%): $" . number_format($cart->getTax(), 2) . "\n";
     echo "Shipping: $" . number_format($cart->getShippingCost(), 2) . "\n";

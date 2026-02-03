@@ -78,15 +78,18 @@ function demoQuestion2(): void
         ]
     ];
 
-    echo "=== Question 2: Sort by Nested Keys ===\n\n";
+    echo "=== Question 2: Sort by Nested Keys ===\n";
+    echo "Sort keys: last_name, account_id\n\n";
     echo "Before sorting:\n";
+    echo "---------------------------------------\n";
     foreach ($guests as $guest) {
         echo "{$guest['first_name']} {$guest['last_name']} (ID: {$guest['account']['account_id']})\n";
     }
 
     sortByNestedKeys($guests, ['last_name', 'account_id']);
 
-    echo "\nAfter sorting by last_name, then account_id:\n";
+    echo "\nAfter sorting:\n";
+    echo "---------------------------------------\n";
     foreach ($guests as $guest) {
         echo "{$guest['first_name']} {$guest['last_name']} (ID: {$guest['account']['account_id']})\n";
     }
